@@ -1,15 +1,21 @@
 const CITY_CONFIG = [
   {
+    id: "italia",
+    mapId: "map-italia",
+    statsId: "stats-italia",
+    dataPath: "./data_processed/forecast_pre_election/geojson/italy_regions_forecast_pre_election.geojson",
+  },
+  {
     id: "roma",
     mapId: "map-roma",
     statsId: "stats-roma",
-    dataPath: "./data_processed/maps/geojson_turnout/precincts_roma_turnout_europee_2024.geojson",
+    dataPath: "./data_processed/forecast_pre_election/geojson/precincts_roma_forecast_pre_election.geojson",
   },
   {
     id: "milano",
     mapId: "map-milano",
     statsId: "stats-milano",
-    dataPath: "./data_processed/maps/geojson_turnout/precincts_milano_turnout_europee_2024.geojson",
+    dataPath: "./data_processed/forecast_pre_election/geojson/precincts_milano_forecast_pre_election.geojson",
   },
 ];
 
@@ -25,13 +31,13 @@ function getColor(value) {
 }
 
 function styleFeature(feature) {
-  const turnout = feature.properties.turnout_pct;
+  const value = feature.properties.forecast_yes_share;
   return {
-    fillColor: getColor(turnout),
+    fillColor: getColor(value != null ? value * 100 : value),
     weight: 0.35,
     opacity: 1,
     color: "rgba(43, 56, 55, 0.55)",
-    fillOpacity: turnout == null ? 0.3 : 0.85,
+    fillOpacity: value == null ? 0.3 : 0.85,
   };
 }
 
@@ -42,34 +48,40 @@ function formatPct(value) {
 
 function buildTooltip(feature) {
   const props = feature.properties;
+  const areaLabel =
+    props.regione ??
+    props.comune ??
+    (props.SEZIONE != null ? `Sezione ${props.SEZIONE}` : "Area");
+  const marginPct = props.forecast_margin == null ? null : props.forecast_margin * 100;
+
   return `
     <div class="map-tooltip">
-      <strong>Sezione ${props.SEZIONE}</strong>
-      <div>Affluenza: ${formatPct(props.turnout_pct)}</div>
-      <div>Elettori: ${props.electors_total ?? "n.d."}</div>
-      <div>Votanti: ${props.voters_final ?? "n.d."}</div>
+      <strong>${areaLabel}</strong>
+      <div>Forecast Si: ${formatPct(props.forecast_yes_share)}</div>
+      <div>Forecast No: ${formatPct(props.forecast_no_share)}</div>
+      <div>Margine netto: ${formatPct(marginPct)}</div>
     </div>
   `;
 }
 
 function renderStats(targetId, features) {
   const statsNode = document.getElementById(targetId);
-  const turnoutValues = features
-    .map((feature) => feature.properties.turnout_pct)
+  const values = features
+    .map((feature) => feature.properties.forecast_yes_share)
     .filter((value) => typeof value === "number" && !Number.isNaN(value));
 
-  if (!turnoutValues.length) {
+  if (!values.length) {
     statsNode.innerHTML = "<span>Nessun dato disponibile</span>";
     return;
   }
 
-  const mean = turnoutValues.reduce((sum, value) => sum + value, 0) / turnoutValues.length;
-  const max = Math.max(...turnoutValues);
-  const min = Math.min(...turnoutValues);
+  const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+  const max = Math.max(...values);
+  const min = Math.min(...values);
 
   statsNode.innerHTML = `
-    <span>Sezioni: ${features.length}</span>
-    <span>Media: ${formatPct(mean)}</span>
+    <span>Aree: ${features.length}</span>
+    <span>Si medio: ${formatPct(mean)}</span>
     <span>Range: ${formatPct(min)} - ${formatPct(max)}</span>
   `;
 }
@@ -91,7 +103,8 @@ async function buildMap(config) {
     }
 
     const geojson = await response.json();
-    const layer = L.geoJSON(geojson, {
+    let layer;
+    layer = L.geoJSON(geojson, {
       style: styleFeature,
       onEachFeature(feature, leafletLayer) {
         leafletLayer.bindTooltip(buildTooltip(feature), { sticky: true });

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Referendum 2026 Dashboard</title>
-  <meta name="description" content="Anteprima della dashboard referendum con mappe di affluenza storica per Roma e Milano.">
+  <meta name="description" content="Anteprima della dashboard referendum con forecast pre-elettorale per Italia, Roma e Milano.">
   <link rel="preconnect" href="https://unpkg.com">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="./styles.css">
@@ -13,14 +13,14 @@
   <div class="page-shell">
     <header class="hero">
       <p class="eyebrow">Referendum 2026</p>
-      <h1>Dashboard demo con mappe di affluenza storica</h1>
+      <h1>Dashboard demo con forecast pre-elettorale</h1>
       <p class="hero-copy">
-        Prima bozza pubblicabile su GitHub Pages. Le mappe mostrano l'affluenza delle europee 2024 per sezione elettorale
-        a Roma e Milano, come base per i prossimi step su risultati, forecast e nowcast.
+        Prima bozza pubblicabile su GitHub Pages. Le mappe mostrano il forecast pre-voto del referendum:
+        panoramica Italia a livello regionale e dettaglio subcomunale per Roma e Milano.
       </p>
       <div class="hero-meta">
-        <span>Dataset: europee 2024, livello sezione</span>
-        <span>Città: Roma e Milano</span>
+        <span>Modello: pre election forecast</span>
+        <span>Layer: Italia, Roma, Milano</span>
       </div>
     </header>
 
@@ -29,21 +29,34 @@
         <div>
           <h2>Cosa stiamo guardando</h2>
           <p>
-            Colore più intenso = maggiore affluenza. La scala è condivisa tra le due città per rendere il confronto
-            immediato anche in questa prima versione.
+            Colore piu intenso = quota stimata di voto per il Si piu alta. La mappa nazionale e regionale per restare
+            leggera sul sito, mentre Roma e Milano restano al dettaglio di sezione.
           </p>
         </div>
         <div class="legend-card">
-          <h3>Legenda affluenza</h3>
+          <h3>Legenda forecast Si</h3>
           <div class="legend-scale" aria-hidden="true"></div>
           <div class="legend-labels">
-            <span>0%</span>
-            <span>100%</span>
+            <span>20%</span>
+            <span>80%</span>
           </div>
         </div>
       </section>
 
       <section class="map-grid">
+        <article class="panel city-panel city-panel-wide">
+          <div class="city-header">
+            <div>
+              <p class="city-kicker">Mappa nazionale</p>
+              <h2>Italia</h2>
+            </div>
+            <div class="stats" id="stats-italia">
+              <span>Caricamento...</span>
+            </div>
+          </div>
+          <div id="map-italia" class="map-frame map-frame-italy" role="img" aria-label="Mappa forecast nazionale dell'Italia"></div>
+        </article>
+
         <article class="panel city-panel">
           <div class="city-header">
             <div>
@@ -54,7 +67,7 @@
               <span>Caricamento...</span>
             </div>
           </div>
-          <div id="map-roma" class="map-frame" role="img" aria-label="Mappa di affluenza storica di Roma"></div>
+          <div id="map-roma" class="map-frame" role="img" aria-label="Mappa forecast di Roma"></div>
         </article>
 
         <article class="panel city-panel">
@@ -67,16 +80,16 @@
               <span>Caricamento...</span>
             </div>
           </div>
-          <div id="map-milano" class="map-frame" role="img" aria-label="Mappa di affluenza storica di Milano"></div>
+          <div id="map-milano" class="map-frame" role="img" aria-label="Mappa forecast di Milano"></div>
         </article>
       </section>
 
       <section class="panel notes-panel">
         <h2>Note rapide</h2>
         <ul>
-          <li>I dati arrivano dai GeoJSON arricchiti in <code>data_processed/maps/geojson_turnout/</code>.</li>
-          <li>Per Roma il join copre il 99,96% delle sezioni; per Milano il 100%.</li>
-          <li>Il notebook di supporto è in <code>notebooks/roma_milano_turnout_geopandas.ipynb</code>.</li>
+          <li>Italia usa i confini ufficiali ISTAT al 1 gennaio 2024, aggregati a livello regionale.</li>
+          <li>Roma e Milano usano forecast per sezione con shrinkage verso il prior comunale e nazionale.</li>
+          <li>Il modello gira in Python e produce GeoJSON pronti per la dashboard.</li>
         </ul>
       </section>
     </main>

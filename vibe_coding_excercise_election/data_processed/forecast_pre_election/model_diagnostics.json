@@ -1,0 +1,24 @@
+{
+  "training_rows": 13456,
+  "training_cities": [
+    "firenze",
+    "genova",
+    "milano"
+  ],
+  "training_referendum_files": [
+    "referendum_2016.csv",
+    "referendum_acqua_privatizzazione_2011.csv",
+    "referendum_acqua_tariffe_2011.csv",
+    "referendum_costituzione_2016.csv",
+    "referendum_expo_2011.csv",
+    "referendum_impedimento_2011.csv",
+    "referendum_navigli_2011.csv",
+    "referendum_nucleare_2011.csv",
+    "referendum_referendum_2016.csv",
+    "referendum_risparimo_energetico_2011.csv",
+    "referendum_traffico_2011.csv",
+    "referendum_verde_2011.csv"
+  ],
+  "mean_prior_yes_train": 0.49566729439664703,
+  "mean_calibrated_yes_train": 0.4938215030309095
+}

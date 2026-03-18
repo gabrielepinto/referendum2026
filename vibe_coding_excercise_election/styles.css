@@ -149,6 +149,10 @@ body {
   gap: 24px;
 }
 
+.city-panel-wide {
+  grid-column: 1 / -1;
+}
+
 .city-panel {
   padding: 20px;
 }
@@ -175,6 +179,10 @@ body {
   overflow: hidden;
   border: 1px solid rgba(29, 43, 42, 0.12);
   background: linear-gradient(180deg, #e8ece7 0%, #dfe8de 100%);
+}
+
+.map-frame-italy {
+  height: 560px;
 }
 
 .notes-panel {
@@ -229,5 +237,9 @@ body {
 
   .map-frame {
     height: 480px;
+  }
+
+  .map-frame-italy {
+    height: 420px;
   }
 }
