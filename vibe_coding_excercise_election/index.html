@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Referendum 2026 Dashboard</title>
+  <meta name="description" content="Anteprima della dashboard referendum con mappe di affluenza storica per Roma e Milano.">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">Referendum 2026</p>
+      <h1>Dashboard demo con mappe di affluenza storica</h1>
+      <p class="hero-copy">
+        Prima bozza pubblicabile su GitHub Pages. Le mappe mostrano l'affluenza delle europee 2024 per sezione elettorale
+        a Roma e Milano, come base per i prossimi step su risultati, forecast e nowcast.
+      </p>
+      <div class="hero-meta">
+        <span>Dataset: europee 2024, livello sezione</span>
+        <span>Città: Roma e Milano</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel intro-panel">
+        <div>
+          <h2>Cosa stiamo guardando</h2>
+          <p>
+            Colore più intenso = maggiore affluenza. La scala è condivisa tra le due città per rendere il confronto
+            immediato anche in questa prima versione.
+          </p>
+        </div>
+        <div class="legend-card">
+          <h3>Legenda affluenza</h3>
+          <div class="legend-scale" aria-hidden="true"></div>
+          <div class="legend-labels">
+            <span>0%</span>
+            <span>100%</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-grid">
+        <article class="panel city-panel">
+          <div class="city-header">
+            <div>
+              <p class="city-kicker">Mappa subcomunale</p>
+              <h2>Roma</h2>
+            </div>
+            <div class="stats" id="stats-roma">
+              <span>Caricamento...</span>
+            </div>
+          </div>
+          <div id="map-roma" class="map-frame" role="img" aria-label="Mappa di affluenza storica di Roma"></div>
+        </article>
+
+        <article class="panel city-panel">
+          <div class="city-header">
+            <div>
+              <p class="city-kicker">Mappa subcomunale</p>
+              <h2>Milano</h2>
+            </div>
+            <div class="stats" id="stats-milano">
+              <span>Caricamento...</span>
+            </div>
+          </div>
+          <div id="map-milano" class="map-frame" role="img" aria-label="Mappa di affluenza storica di Milano"></div>
+        </article>
+      </section>
+
+      <section class="panel notes-panel">
+        <h2>Note rapide</h2>
+        <ul>
+          <li>I dati arrivano dai GeoJSON arricchiti in <code>data_processed/maps/geojson_turnout/</code>.</li>
+          <li>Per Roma il join copre il 99,96% delle sezioni; per Milano il 100%.</li>
+          <li>Il notebook di supporto è in <code>notebooks/roma_milano_turnout_geopandas.ipynb</code>.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="./app.js"></script>
+</body>
+</html>
