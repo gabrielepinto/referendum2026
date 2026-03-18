@@ -1,0 +1,11 @@
+{
+  "updated_at": "2026-03-18",
+  "poll_yes_target": 0.49975,
+  "poll_turnout_target": 0.4445,
+  "base_yes_target": 0.5401711856497062,
+  "forecast_yes_share_national": 0.4882045333212998,
+  "forecast_no_share_national": 0.5117954666787004,
+  "expected_turnout_national": 0.4855080263787018,
+  "num_comuni": 7896,
+  "method": "Base model + poll blend using latest party polls, referendum polls and bloc-level turnout/position assumptions."
+}

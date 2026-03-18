@@ -1,0 +1,63 @@
+{
+  "updated_at": "2026-03-18",
+  "political_poll": {
+    "source": "Ipsos - 28 febbraio 2026 / pubblicato 5 marzo 2026",
+    "date": "2026-02-28",
+    "parties": {
+      "fdi": 0.28,
+      "lega": 0.061,
+      "forza_italia": 0.084,
+      "noi_moderati": 0.01,
+      "futuro_nazionale": 0.036,
+      "pd": 0.207,
+      "m5s": 0.134,
+      "avs": 0.068,
+      "azione": 0.028,
+      "italia_viva": 0.024,
+      "piu_europa": 0.018,
+      "altri": 0.05
+    }
+  },
+  "referendum_polls": [
+    {
+      "source": "Ipsos Doxa",
+      "published_at": "2026-03-05",
+      "turnout": 0.42,
+      "yes_share": 0.476,
+      "no_share": 0.524,
+      "weight": 0.45
+    },
+    {
+      "source": "Ipsos Doxa",
+      "published_at": "2026-03-05",
+      "turnout": 0.49,
+      "yes_share": 0.502,
+      "no_share": 0.498,
+      "weight": 0.2
+    },
+    {
+      "source": "YouTrend/Agi Supermedia",
+      "published_at": "2026-02-20",
+      "turnout": 0.45,
+      "yes_share": 0.529,
+      "no_share": 0.471,
+      "weight": 0.35
+    }
+  ],
+  "bloc_preferences": {
+    "yes_share_by_bloc": {
+      "right": 0.91,
+      "left": 0.15,
+      "m5s": 0.24,
+      "center": 0.34,
+      "other": 0.5
+    },
+    "turnout_by_bloc": {
+      "right": 0.5,
+      "left": 0.58,
+      "m5s": 0.57,
+      "center": 0.48,
+      "other": 0.42
+    }
+  }
+}

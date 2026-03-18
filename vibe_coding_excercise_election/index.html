@@ -4,33 +4,67 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Referendum 2026 Dashboard</title>
-  <meta name="description" content="Anteprima della dashboard referendum con forecast pre-elettorale per Italia, Roma e Milano.">
+  <meta name="description" content="Anteprima della dashboard referendum con forecast pre-elettorale e spiegazione del modello di nowcast.">
   <link rel="preconnect" href="https://unpkg.com">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <div class="page-shell">
+    <section class="uncertainty-banner panel" id="uncertainty-banner">
+      <div>
+        <p class="eyebrow">Indicatore live</p>
+        <h2>Incertezza nowcast</h2>
+        <p class="banner-copy" id="uncertainty-copy">
+          Calcolo in corso.
+        </p>
+      </div>
+      <div class="uncertainty-meter-wrap">
+        <div class="uncertainty-meter">
+          <div class="uncertainty-meter-fill" id="uncertainty-meter-fill"></div>
+        </div>
+        <div class="uncertainty-score" id="uncertainty-score">--</div>
+      </div>
+    </section>
+
     <header class="hero">
       <p class="eyebrow">Referendum 2026</p>
-      <h1>Dashboard demo con forecast pre-elettorale</h1>
+      <h1>Dashboard demo con forecast pre-elettorale e nowcast</h1>
       <p class="hero-copy">
-        Prima bozza pubblicabile su GitHub Pages. Le mappe mostrano il forecast pre-voto del referendum:
-        panoramica Italia a livello regionale e dettaglio subcomunale per Roma e Milano.
+        Prima bozza pubblicabile su GitHub Pages. In alto trovi il riepilogo sintetico del modello, poi gli scenari
+        pre-voto per diverse ipotesi di affluenza e sotto il nowcast di test con dati parziali simulati.
       </p>
       <div class="hero-meta">
-        <span>Modello: pre election forecast</span>
-        <span>Layer: Italia, Roma, Milano</span>
+        <span id="last-updated-pill">Ultimo aggiornamento: in caricamento</span>
+        <span>Layer: Italia comunale, Roma e Milano per sezione</span>
       </div>
     </header>
 
     <main>
+      <section class="mini-dashboard">
+        <article class="panel metric-card">
+          <p class="metric-label">Dato attuale</p>
+          <h2 id="current-summary-main">--</h2>
+          <p class="metric-detail" id="current-summary-detail">In caricamento</p>
+        </article>
+        <article class="panel metric-card">
+          <p class="metric-label">Dato forecastato</p>
+          <h2 id="forecast-summary-main">--</h2>
+          <p class="metric-detail" id="forecast-summary-detail">In caricamento</p>
+        </article>
+        <article class="panel metric-card">
+          <p class="metric-label">% completamento sezioni</p>
+          <h2 id="completion-summary-main">--</h2>
+          <p class="metric-detail" id="completion-summary-detail">In caricamento</p>
+        </article>
+      </section>
+
       <section class="panel intro-panel">
         <div>
           <h2>Cosa stiamo guardando</h2>
           <p>
-            Colore piu intenso = quota stimata di voto per il Si piu alta. La mappa nazionale e regionale per restare
-            leggera sul sito, mentre Roma e Milano restano al dettaglio di sezione.
+            Blu = piu voto atteso per il Si. Rosso = piu voto atteso per il No. La mappa nazionale usa i comuni ISTAT
+            semplificati, mentre Roma e Milano mostrano i poligoni originali delle sezioni.
           </p>
         </div>
         <div class="legend-card">
@@ -43,59 +77,149 @@
         </div>
       </section>
 
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">Pre-election forecast</p>
+          <h2>Scenari nazionali per affluenza</h2>
+        </div>
+        <p>
+          Le tre mappe sotto mostrano come cambia il forecast comunale se il referendum si fermasse al 35%, si assestasse
+          al 45% oppure salisse al 55% di affluenza nazionale.
+        </p>
+      </section>
+
+      <section class="scenario-grid">
+        <article class="panel city-panel">
+          <div class="city-header">
+            <div>
+              <p class="city-kicker">Scenario affluenza</p>
+              <h2>35%</h2>
+            </div>
+            <div class="stats" id="stats-scenario-35">
+              <span>Caricamento...</span>
+            </div>
+          </div>
+          <div id="map-scenario-35" class="map-frame map-frame-scenario" role="img" aria-label="Mappa nazionale scenario 35 per cento"></div>
+        </article>
+
+        <article class="panel city-panel">
+          <div class="city-header">
+            <div>
+              <p class="city-kicker">Scenario affluenza</p>
+              <h2>45%</h2>
+            </div>
+            <div class="stats" id="stats-scenario-45">
+              <span>Caricamento...</span>
+            </div>
+          </div>
+          <div id="map-scenario-45" class="map-frame map-frame-scenario" role="img" aria-label="Mappa nazionale scenario 45 per cento"></div>
+        </article>
+
+        <article class="panel city-panel">
+          <div class="city-header">
+            <div>
+              <p class="city-kicker">Scenario affluenza</p>
+              <h2>55%</h2>
+            </div>
+            <div class="stats" id="stats-scenario-55">
+              <span>Caricamento...</span>
+            </div>
+          </div>
+          <div id="map-scenario-55" class="map-frame map-frame-scenario" role="img" aria-label="Mappa nazionale scenario 55 per cento"></div>
+        </article>
+      </section>
+
+      <section class="section-heading section-heading-gap">
+        <div>
+          <p class="eyebrow">Nowcast demo</p>
+          <h2>Stima in corso con dati parziali simulati</h2>
+        </div>
+        <p>
+          Qui sotto il modello combina affluenza osservata, completamento dello scrutinio, geografia del voto e
+          rapporto storico con territori vicini per stimare il risultato finale.
+        </p>
+      </section>
+
       <section class="map-grid">
         <article class="panel city-panel city-panel-wide">
           <div class="city-header">
             <div>
-              <p class="city-kicker">Mappa nazionale</p>
+              <p class="city-kicker">Nowcast comunale</p>
               <h2>Italia</h2>
             </div>
-            <div class="stats" id="stats-italia">
+            <div class="stats" id="stats-nowcast-italia">
               <span>Caricamento...</span>
             </div>
           </div>
-          <div id="map-italia" class="map-frame map-frame-italy" role="img" aria-label="Mappa forecast nazionale dell'Italia"></div>
+          <div id="map-nowcast-italia" class="map-frame map-frame-italy" role="img" aria-label="Mappa nowcast nazionale dell'Italia"></div>
         </article>
 
         <article class="panel city-panel">
           <div class="city-header">
             <div>
-              <p class="city-kicker">Mappa subcomunale</p>
+              <p class="city-kicker">Nowcast di sezione</p>
               <h2>Roma</h2>
             </div>
-            <div class="stats" id="stats-roma">
+            <div class="stats" id="stats-nowcast-roma">
               <span>Caricamento...</span>
             </div>
           </div>
-          <div id="map-roma" class="map-frame" role="img" aria-label="Mappa forecast di Roma"></div>
+          <div id="map-nowcast-roma" class="map-frame" role="img" aria-label="Mappa nowcast di Roma"></div>
         </article>
 
         <article class="panel city-panel">
           <div class="city-header">
             <div>
-              <p class="city-kicker">Mappa subcomunale</p>
+              <p class="city-kicker">Nowcast di sezione</p>
               <h2>Milano</h2>
             </div>
-            <div class="stats" id="stats-milano">
+            <div class="stats" id="stats-nowcast-milano">
               <span>Caricamento...</span>
             </div>
           </div>
-          <div id="map-milano" class="map-frame" role="img" aria-label="Mappa forecast di Milano"></div>
+          <div id="map-nowcast-milano" class="map-frame" role="img" aria-label="Mappa nowcast di Milano"></div>
         </article>
       </section>
 
       <section class="panel notes-panel">
         <h2>Note rapide</h2>
         <ul>
-          <li>Italia usa i confini ufficiali ISTAT al 1 gennaio 2024, aggregati a livello regionale.</li>
-          <li>Roma e Milano usano forecast per sezione con shrinkage verso il prior comunale e nazionale.</li>
-          <li>Il modello gira in Python e produce GeoJSON pronti per la dashboard.</li>
+          <li>Italia usa i confini ufficiali ISTAT al 1 gennaio 2024, semplificati a livello comunale.</li>
+          <li>Gli scenari pre-voto variano il forecast in funzione dell'affluenza ipotizzata: 35%, 45% e 55%.</li>
+          <li>Roma e Milano usano poligoni di sezione originali; i bordi sono tenuti volutamente sottili per non coprire il colore.</li>
+          <li>Il modello gira in Python e produce GeoJSON e riepiloghi JS pronti per una pagina statica su GitHub Pages.</li>
         </ul>
       </section>
+
+      <section class="panel notes-panel">
+        <h2>Come funziona il nowcast</h2>
+        <p>
+          Durante lo scrutinio non aspettiamo che arrivino tutti i risultati. Usiamo un modello che combina il pre-forecast,
+          i dati gia osservati e la geografia del voto per stimare le sezioni e i comuni ancora mancanti.
+        </p>
+        <ul>
+          <li>Per ogni comune osserviamo affluenza, numero di sezioni scrutinate e risultato parziale disponibile.</li>
+          <li>Se un comune non ha ancora dati completi, guardiamo ai comuni vicini entro un raggio geografico e li pesiamo in base alla distanza e all'avanzamento dello scrutinio.</li>
+          <li>Correggiamo il dato dei vicini usando il rapporto storico tra quel comune e i comuni limitrofi nelle elezioni passate.</li>
+          <li>L'affluenza osservata entra direttamente nel modello: se un'area sta votando molto piu o molto meno del previsto, il nowcast si adatta.</li>
+          <li>A livello di sezione facciamo la stessa cosa su una rete locale di sezioni vicine, con pesi spaziali piu stretti.</li>
+        </ul>
+        <p>
+          In questa fase di test il nowcast gira su un database fittizio: contiene affluenza disponibile ovunque, risultati
+          presenti solo per una parte di comuni e sezioni, e molti valori nulli per simulare uno scrutinio in corso.
+        </p>
+      </section>
     </main>
+
+    <footer class="page-footer">
+      Questo progetto e stato sviluppato nell'ambito del corso di data science python del dottorato dell'Universita La Sapienza di Roma.
+    </footer>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="./data_processed/dashboard/js/dashboard_data.js"></script>
+  <script src="./data_processed/forecast_pre_election/js/italia.js"></script>
+  <script src="./data_processed/dashboard/js/nowcast_geojson.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

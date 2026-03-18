@@ -6,6 +6,8 @@
   --line: rgba(29, 43, 42, 0.12);
   --accent: #a63d40;
   --accent-soft: #d48a64;
+  --yes: #2166ac;
+  --no: #b2182b;
   --shadow: 0 24px 60px rgba(39, 28, 19, 0.12);
 }
 
@@ -36,6 +38,69 @@ body {
 
 .hero {
   padding: 28px 8px 32px;
+}
+
+.uncertainty-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+  padding: 24px;
+  border-color: rgba(33, 102, 172, 0.18);
+  background:
+    linear-gradient(135deg, rgba(33, 102, 172, 0.08), rgba(178, 24, 43, 0.08)),
+    var(--panel);
+}
+
+.uncertainty-banner h2,
+.section-heading h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.banner-copy {
+  max-width: 760px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.uncertainty-meter-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.uncertainty-meter {
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(29, 43, 42, 0.08);
+  overflow: hidden;
+}
+
+.uncertainty-meter-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #3f88c5 0%, #f1c453 52%, #c73e1d 100%);
+}
+
+.uncertainty-score {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.uncertainty-bassa {
+  color: #2b7a78;
+}
+
+.uncertainty-media {
+  color: #b36a00;
+}
+
+.uncertainty-alta {
+  color: #a63d40;
 }
 
 .eyebrow,
@@ -92,6 +157,38 @@ body {
   backdrop-filter: blur(10px);
 }
 
+.mini-dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.metric-card {
+  padding: 20px 22px;
+}
+
+.metric-label {
+  margin: 0;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.metric-card h2 {
+  margin: 14px 0 6px;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1;
+}
+
+.metric-detail {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 .intro-panel,
 .notes-panel {
   padding: 24px;
@@ -132,7 +229,7 @@ body {
 .legend-scale {
   height: 16px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #fff5eb 0%, #fdbb84 33%, #e34a33 66%, #7f0000 100%);
+  background: linear-gradient(90deg, #b2182b 0%, #ef8a62 25%, #f7f7f7 50%, #67a9cf 75%, #2166ac 100%);
 }
 
 .legend-labels {
@@ -147,6 +244,31 @@ body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr);
+  gap: 20px;
+  align-items: end;
+  margin: 10px 0 18px;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.section-heading-gap {
+  margin-top: 32px;
 }
 
 .city-panel-wide {
@@ -185,6 +307,10 @@ body {
   height: 560px;
 }
 
+.map-frame-scenario {
+  height: 420px;
+}
+
 .notes-panel {
   margin-top: 24px;
 }
@@ -207,9 +333,69 @@ body {
   margin-bottom: 4px;
 }
 
+.leaflet-legend {
+  min-width: 156px;
+  padding: 12px 12px 10px;
+  border: 1px solid rgba(29, 43, 42, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 252, 248, 0.96);
+  box-shadow: 0 18px 30px rgba(33, 26, 18, 0.16);
+  color: #233230;
+  line-height: 1.25;
+}
+
+.leaflet-legend-title {
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.leaflet-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: 0.8rem;
+}
+
+.legend-box {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  box-shadow: 0 18px 30px rgba(33, 26, 18, 0.16);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.page-footer {
+  margin-top: 28px;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(29, 43, 42, 0.12);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
 @media (max-width: 980px) {
   .intro-panel,
+  .mini-dashboard,
+  .scenario-grid,
+  .section-heading,
   .map-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .uncertainty-banner {
     grid-template-columns: 1fr;
   }
 
@@ -241,5 +427,9 @@ body {
 
   .map-frame-italy {
     height: 420px;
+  }
+
+  .map-frame-scenario {
+    height: 360px;
   }
 }

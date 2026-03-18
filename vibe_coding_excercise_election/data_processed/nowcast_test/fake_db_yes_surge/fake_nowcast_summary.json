@@ -1,0 +1,9 @@
+{
+  "scenario": "yes_surge",
+  "seed": 20260318,
+  "num_comuni": 7896,
+  "num_comuni_without_results": 3204,
+  "num_sections": 3831,
+  "num_sections_without_results": 1252,
+  "simulated_final_yes_share_national": 0.5691419572726758
+}
